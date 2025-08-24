@@ -26,3 +26,18 @@ map("n", "<Leader>dr", "<cmd>lua require'dap'.run_last()<CR>", { desc = "Debugge
 
 -- rustaceanvim
 map("n", "<Leader>dt", "<cmd>lua vim.cmd('RustLsp testables')<CR>", { desc = "Debugger testables" })
+
+
+-- Custom mappings
+local map = vim.keymap.set
+map("n", "<leader>/", "gcc", { remap = true, desc = "Toggle comment line" })
+map("v", "<leader>/", "gc",  { remap = true, desc = "Toggle comment selection" })
+-- Remove it entirely (run after it’s defined)
+vim.keymap.del("n", "<leader>b")
+
+-- Or remap it to something non-conflicting
+vim.keymap.set("n", "<leader>be", "<Cmd>enew<CR>", { desc = "New buffer" })
+-- map("n", "<leader>bn", "<Cmd>bnext<CR>", "Next buffer")
+-- map("n", "<leader>bp", "<Cmd>bprevious<CR>", "Prev buffer")
+map("n", "<Tab>",    "<Cmd>bnext<CR>",     { desc = "Next buffer" })
+map("n", "<S-Tab>",  "<Cmd>bprevious<CR>", { desc = "Prev buffer" })

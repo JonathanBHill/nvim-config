@@ -12,7 +12,18 @@ return {
       require "configs.lspconfig"
     end,
   },
-
+  -- {
+  --   "neovim/nvim-lspconfig",
+  --   event = { "BufReadPre", "BufNewFile" }, -- load early enough for LSP
+  --   dependencies = {
+  --     "williamboman/mason.nvim",
+  --     "williamboman/mason-lspconfig.nvim",
+  --     "WhoIsSethDaniel/mason-tool-installer.nvim",
+  --   },
+  --   config = function()
+  --     require("configs.lspconfig")  -- all server setup happens here
+  --   end,
+  -- },
 
   {
     'mfussenegger/nvim-dap',
