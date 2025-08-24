@@ -1,33 +1,37 @@
--- load defaults i.e lua_lsp
-require("nvchad.configs.lspconfig").defaults()
+local nvlsp = require("nvchad.configs.lspconfig")
+local on_attach, capabilities = nvlsp.on_attach, nvlsp.capabilities
+local lspconfig = require("lspconfig")
 
-local lspconfig = require "lspconfig"
+require("mason").setup()
 
--- EXAMPLE
-local servers = { "html", "cssls" }
-local nvlsp = require "nvchad.configs.lspconfig"
+require("mason-lspconfig").setup({
+  ensure_installed = {
+    "bashls",
+    -- add others like "lua_ls", "jsonls", ...
+  },
+  automatic_installation = true,
+})
 
--- lsps with default config
-for _, lsp in ipairs(servers) do
-  lspconfig[lsp].setup {
-    on_attach = nvlsp.on_attach,
-    on_init = nvlsp.on_init,
-    capabilities = nvlsp.capabilities,
-  }
+-- Optional extra tools (NOT LSP servers)
+require("mason-tool-installer").setup({
+  ensure_installed = {
+    "bash-language-server",
+    "shfmt",
+    "shellcheck",
+    "codelldb",           -- DAP for Rust debugging
+  },
+  run_on_start = true,
+})
+
+local function setup(server, opts)
+  opts = opts or {}
+  opts.on_attach = opts.on_attach or on_attach
+  opts.capabilities = opts.capabilities or capabilities
+  lspconfig[server].setup(opts)
 end
 
--- configuring single server, example: typescript
--- lspconfig.tsserver.setup {
---   on_attach = nvlsp.on_attach,
---   on_init = nvlsp.on_init,
---   capabilities = nvlsp.capabilities,
--- }
-lspconfig.rust_analyzer.setup({
-  settings = {
-    ["rust-analyzer"] = {
-      checkOnSave = true,          -- default is true, make it explicit
-      check = { command = "clippy" }, -- use clippy so warnings show up
-    },
-  },
+-- Bash
+setup("bashls", {
+  filetypes = { "sh", "bash" },
 })
 

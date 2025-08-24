@@ -1,29 +1,35 @@
 return {
+  -- {
+  --   "stevearc/conform.nvim",
+  --   -- event = 'BufWritePre', -- uncomment for format on save
+  --   opts = require "configs.conform",
+  -- },
   {
     "stevearc/conform.nvim",
-    -- event = 'BufWritePre', -- uncomment for format on save
-    opts = require "configs.conform",
+    event = "BufReadPre",
+    opts = {
+      formatters_by_ft = { sh = { "shfmt" } },
+    },
   },
-
   -- These are some examples, uncomment them if you want to see them work!
-  {
-    "neovim/nvim-lspconfig",
-    config = function()
-      require "configs.lspconfig"
-    end,
-  },
   -- {
   --   "neovim/nvim-lspconfig",
-  --   event = { "BufReadPre", "BufNewFile" }, -- load early enough for LSP
-  --   dependencies = {
-  --     "williamboman/mason.nvim",
-  --     "williamboman/mason-lspconfig.nvim",
-  --     "WhoIsSethDaniel/mason-tool-installer.nvim",
-  --   },
   --   config = function()
-  --     require("configs.lspconfig")  -- all server setup happens here
+  --     require "configs.lspconfig"
   --   end,
   -- },
+  {
+    "neovim/nvim-lspconfig",
+    event = { "BufReadPre", "BufNewFile" }, -- load early enough for LSP
+    dependencies = {
+      "williamboman/mason.nvim",
+      "williamboman/mason-lspconfig.nvim",
+      "WhoIsSethDaniel/mason-tool-installer.nvim",
+    },
+    config = function()
+      require("configs.lspconfig")  -- all server setup happens here
+    end,
+  },
 
   {
     'mfussenegger/nvim-dap',

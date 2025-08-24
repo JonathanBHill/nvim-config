@@ -1,9 +1,18 @@
--- ~/.config/nvim/lua/plugins/rust.lua
--- Your original spec, now with a robust inlay-hints shim embedded *inside* rustaceanvim.
--- This avoids any external/phantom plugin and prevents "plugin does not exist" errors.
-
 return {
-  -- High-level Rust IDE (configures rust-analyzer internally)
+  {
+    "neovim/nvim-lspconfig",
+    event = { "BufReadPre", "BufNewFile" },
+    dependencies = {
+      "williamboman/mason.nvim",
+      "williamboman/mason-lspconfig.nvim",
+      "WhoIsSethDaniel/mason-tool-installer.nvim",
+    },
+    config = function()
+      require("custom.configs.lspconfig")
+    end,
+  },
+
+  -- Rust UX (this plugin launches rust-analyzer itself)
   {
     "mrcjkb/rustaceanvim",
     version = "^6",
@@ -48,13 +57,11 @@ return {
             if not inlay_is_enabled(bufnr) then
               inlay_enable(bufnr, true)
             end
-            -- Buffer-local toggle for Rust only
-            vim.keymap.set("n", "<leader>uh", function()
-              inlay_enable(bufnr, not inlay_is_enabled(bufnr))
-            end, { buffer = bufnr, desc = "Toggle inlay hints (Rust)" })
           end,
           settings = {
             ["rust-analyzer"] = {
+              checkOnSave = true,
+              check = { command = "clippy" },
               inlayHints = {
                 enable = true,
                 parameterHints = { enable = true },
@@ -63,8 +70,6 @@ return {
                 closingBraceHints = { enable = true },
                 lifetimeElisionHints = { enable = "always" },
               },
-              -- checkOnSave = { command = "clippy" },
-              checkOnSave = true,
             },
           },
         },
@@ -73,7 +78,6 @@ return {
       }
     end,
   },
-
   {
     "saecki/crates.nvim",
     ft = { "toml" },

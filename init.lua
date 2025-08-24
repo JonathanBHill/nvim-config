@@ -1,31 +1,8 @@
 vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
 vim.g.mapleader = " "
 
-vim.g.rustaceanvim = {
-  tools = { test_executor = "background" }, -- failed tests appear as diagnostics
-  server = {
-    default_settings = {
-      ["rust-analyzer"] = {
-        checkOnSave = true,
-        check = { command = "clippy" },
-      },
-    },
-  },
-}
-
-vim.api.nvim_create_autocmd("LspAttach", {
-  callback = function(args)
-    if vim.lsp.inlay_hint then pcall(vim.lsp.inlay_hint.enable, true) end
-  end,
-})
-
--- vim.diagnostic.config({
---   virtual_text = { spacing = 2, prefix = "●" },
---   signs = true,
---   underline = true,
---   update_in_insert = true,  -- <-- live updates as you type
---   severity_sort = true,
--- })
+require("custom.disable_bacon_ls")
+require("custom.inlay_hints_h1")
 
 -- bootstrap lazy and all plugins
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
@@ -54,6 +31,11 @@ require("lazy").setup({
   { import = "plugins" },
 }, lazy_config)
 
+local ok, _ = pcall(require, "custom")
+if not ok then
+  vim.notify("custom/ not found", vim.log.levels.WARN)
+end
+
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
@@ -61,5 +43,6 @@ dofile(vim.g.base46_cache .. "statusline")
 require "nvchad.autocmds"
 
 vim.schedule(function()
-  require "mappings"
+  require("custom.mappings")
 end)
+require("custom.diagnostics").setup()

@@ -7,6 +7,4 @@ vim.opt_local.commentstring = "# %s"
 -- Run formatter manually
 vim.keymap.set("n", "<leader>f", function() require("conform").format({ async = true }) end, { buffer = true })
 
--- If you want to force bash for shebang-less files:
--- vim.bo.filetype = "sh"
-
+vim.bo.filetype = "sh"

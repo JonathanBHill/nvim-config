@@ -4,10 +4,8 @@ require "nvchad.mappings"
 
 local map = vim.keymap.set
 
-map("n", ";", ":", { desc = "CMD enter command mode" })
+map("n", ":", { desc = "CMD enter command mode" })
 map("i", "jk", "<ESC>")
-
--- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
 
 -- Nvim DAP
 map("n", "<Leader>dl", "<cmd>lua require'dap'.step_into()<CR>", { desc = "Debugger step into" })
@@ -24,20 +22,17 @@ map(
 map("n", "<Leader>de", "<cmd>lua require'dap'.terminate()<CR>", { desc = "Debugger reset" })
 map("n", "<Leader>dr", "<cmd>lua require'dap'.run_last()<CR>", { desc = "Debugger run last" })
 
--- rustaceanvim
-map("n", "<Leader>dt", "<cmd>lua vim.cmd('RustLsp testables')<CR>", { desc = "Debugger testables" })
-
 
 -- Custom mappings
-local map = vim.keymap.set
-map("n", "<leader>/", "gcc", { remap = true, desc = "Toggle comment line" })
-map("v", "<leader>/", "gc",  { remap = true, desc = "Toggle comment selection" })
--- Remove it entirely (run after it’s defined)
-vim.keymap.del("n", "<leader>b")
-
--- Or remap it to something non-conflicting
-vim.keymap.set("n", "<leader>be", "<Cmd>enew<CR>", { desc = "New buffer" })
--- map("n", "<leader>bn", "<Cmd>bnext<CR>", "Next buffer")
--- map("n", "<leader>bp", "<Cmd>bprevious<CR>", "Prev buffer")
-map("n", "<Tab>",    "<Cmd>bnext<CR>",     { desc = "Next buffer" })
-map("n", "<S-Tab>",  "<Cmd>bprevious<CR>", { desc = "Prev buffer" })
+-- local map = vim.keymap.set
+-- map("n", "<leader>/", "gcc", { remap = true, desc = "Toggle comment line" })
+-- map("v", "<leader>/", "gc",  { remap = true, desc = "Toggle comment selection" })
+-- -- Remove it entirely (run after it’s defined)
+-- vim.keymap.del("n", "<leader>b")
+--
+-- -- Or remap it to something non-conflicting
+-- vim.keymap.set("n", "<leader>be", "<Cmd>enew<CR>", { desc = "New buffer" })
+-- -- map("n", "<leader>bn", "<Cmd>bnext<CR>", "Next buffer")
+-- -- map("n", "<leader>bp", "<Cmd>bprevious<CR>", "Prev buffer")
+-- map("n", "<Tab>",    "<Cmd>bnext<CR>",     { desc = "Next buffer" })
+-- map("n", "<S-Tab>",  "<Cmd>bprevious<CR>", { desc = "Prev buffer" })
